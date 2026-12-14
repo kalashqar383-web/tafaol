@@ -846,5 +846,32 @@ if(codeBtn)panels.codes.appendChild(codeBtn);
   });
 })();
       </script>
+<script>
+(function(){
+  var ids=['sName','sPhone','sGrade','sCode'];
+  function save(){
+    var d={};
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)d[id]=el.value});
+    if(d.sName&&d.sPhone)localStorage.setItem('tafaolLogin',JSON.stringify(d));
+  }
+  function load(){
+    try{
+      var d=JSON.parse(localStorage.getItem('tafaolLogin'));
+      if(!d)return;
+      ids.forEach(function(id){var el=document.getElementById(id);if(el&&d[id])el.value=d[id]});
+      var w=document.getElementById('welcome');
+      if(w&&d.sName)w.textContent='أهلًا بيك تاني يا '+d.sName;
+    }catch(e){}
+  }
+  ids.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('input',save);
+  });
+  document.querySelectorAll('#login button').forEach(function(b){
+    b.addEventListener('click',save);
+  });
+  load();
+})();
+</script>
 </body>
 </html>
